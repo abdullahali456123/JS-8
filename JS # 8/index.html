@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mobile Phone Lookup</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h2 {
+            color: steelblue;
+        }
+
+        .phone-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .phone-gallery img {
+            width: 120px;
+            height: 180px;
+            border: 2px solid #ccc;
+            padding: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .phone-gallery img:hover {
+            border-color: steelblue;
+            transform: scale(1.05);
+        }
+
+        a {
+            display: block;
+            margin: 20px;
+            font-size: 18px;
+            color: darkblue;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Assignment JS # 8</h1>
+    <br><br><br>
+    <h2>Chapter # 43 - 48</h2>
+
+    <h1>Q # 1</h1>
+    <br>
+
+    <a href="#" onclick="showLinkAlert()">Click here for an alert</a>
+    <script>
+        function showLinkAlert() {
+            alert("You clicked on the link!");
+        }
+
+        function showMessage(phoneName) {
+            alert("Thanks for purchasing " + phoneName + " from us!");
+        }
+    </script>
+
+    <br></br>
+    <h1>Q # 2</h1>
+    <br>
+    <h2>Mobile Phone lookup</h2>
+
+    <div class="phone-gallery">
+        <div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJH_VTa8FDFPlLObyTAID8IyxzFVtRStuBCg&s"
+                alt="iPhone6Plus" onclick="showMessage('iPhone 6 Plus')">
+            <p>iPhone6Plus.gif</p>
+        </div>
+        <div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu1eNmGVYZVR1qPxcPuQEZF7cFXvFen0RWUw&s"
+                alt="GalaxyS6EdgePlus" onclick="showMessage('Galaxy S6 Edge Plus')">
+            <p>GalaxyS6EdgePlus.gif</p>
+        </div>
+        <div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTesQg_TUKuXu5-2FnICtaWTH5dPbWcHGjs-w&s"
+                alt="V10" onclick="showMessage('V10')">
+            <p>V10.gif</p>
+        </div>
+        <div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP78ZYc8ZMLUmWqTgXQZMZb5M7WDrkLFsxwg&s"
+                alt="HuaweiP8" onclick="showMessage('Huawei P8')">
+            <p>HuaweiP8.gif</p>
+        </div>
+    </div>
+
+    <br><br><br>
+
+    <h1>Q # 4</h1>
+    <br>
+    <img id="changeImage"
+        src="https://media.istockphoto.com/id/500221637/photo/digital-world.jpg?s=612x612&w=0&k=20&c=wbMfTwRUtss0B5KSWRlH-ivSm8BAjMCBUKSi30d6rYo="
+        alt="Image">
+    <script>
+        const img = document.getElementById("changeImage");
+
+        const firstPic = "https://media.istockphoto.com/id/500221637/photo/digital-world.jpg?s=612x612&w=0&k=20&c=wbMfTwRUtss0B5KSWRlH-ivSm8BAjMCBUKSi30d6rYo=";
+        const secondPic = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe7_qChOI53SO7liwJtMV9A4EOdV89dOwlqIW3Ciszace5F6uRBszYoZgwHDlLQV6mqLU&usqp=CAU";
+
+        img.addEventListener("mouseover", () => {
+            img.src = secondPic;
+        });
+
+        img.addEventListener("mouseout", () => {
+            img.src = firstPic;
+        });
+    </script>
+
+    <br><br><br>
+
+    <h1>Q # 5</h1>
+    <h2>Counter: <span id="counter">0</span></h2>
+    <button onclick="increase()">Increase</button>
+    <button onclick="decrease()">Decrease</button>
+
+    <script>
+        let count = 0;
+
+        function updateCounter() {
+            document.getElementById('counter').innerText = count;
+        }
+
+        function increase() {
+            count++;
+            updateCounter();
+        }
+
+        function decrease() {
+            count--;
+            updateCounter();
+        }
+    </script>
+
+    <br><br><br>
+
+    <h1>Chapter # 49 - 52</h1>
+    <br><br><br>
+
+    <h1>Q # 1</h1>
+    <h2>1. Student Details Table</h2>
+    <form id="studentForm">
+        Name: <input type="text" id="studentName" required>
+        Age: <input type="number" id="studentAge" required>
+        <button type="submit">Add Student</button>
+    </form>
+
+    <!-- Hidden Edit Form -->
+    <form id="editForm" class="hidden">
+        Edit Name: <input type="text" id="editName" required>
+        Edit Age: <input type="number" id="editAge" required>
+        <button type="submit">Update</button>
+    </form>
+
+    <table id="studentTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        // 1. Signup form logic
+        document.getElementById('signupForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            document.getElementById('formDataDisplay').innerHTML = `
+        <h4>Submitted Data:</h4>
+        Name: ${name}<br>Email: ${email}<br>Password: ${password}
+      `;
+            this.reset();
+        });
+
+    </script>
+
+
+</body>
+
+</html>
